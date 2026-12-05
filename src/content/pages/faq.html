@@ -1,82 +1,77 @@
 ---
-title: 'FAQ | West Coast Web Designs'
-description: 'Frequesntly asked questions about our services and policies.'
-preloadImg: '/assets/images/landing.webp'
+eleventyComputed:
+  title: "{{ niche.seo.faqTitle }}"
+  description: "{{ niche.seo.faqDescription }}"
 permalink: 'faq/'
 page:
   breadcrumb: FAQ
-  title: FAQ
+  title: Frequently Asked Questions
 eleventyNavigation:
   key: FAQ
   order: 400
 ---
 
-{% extends "layouts/base.html" %} {% block head %}
-<link rel="stylesheet" href="/assets/css/faq.css" />
-{% endblock %} {% block body %} {% include 'components/banner.html' %}
+{% extends "layouts/base.html" %}
+{% from "components/icons.html" import icon %}
+{% block head %}
+<link rel="stylesheet" href="/assets/css/pages.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in niche.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | dump | safe }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | dump | safe }} }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+{% block body %}
+{% include 'components/banner.html' %}
 
 <!-- ============================================ -->
 <!--                     FAQ                      -->
 <!-- ============================================ -->
 
-<section id="faq-1263">
-  <div class="cs-container">
-    <div class="cs-content">
-      <span class="cs-topper">Asked questions</span>
-      <h2 class="cs-title">Frequently Asked Questions</h2>
-    </div>
-    <ul class="cs-faq-group">
-      <!-- Active class added as default -->
-      <li class="cs-faq-item">
-        <button class="cs-button">
-          <span class="cs-button-text"> What do you mean by "unlimited edits"? </span>
-        </button>
-        <p class="cs-item-p">
-          We truly mean "unlimited." We don't limit the number of edits you can ask us to make.
-          There is, however, an extra fee for extra pages or feature beyond the "5-Page standard
-          website".
-        </p>
+<section class="section section--topo">
+  <div class="container faq-layout">
+    <aside class="faq-aside">
+      <p class="eyebrow">Roadside assistance</p>
+      <h2 class="section-title">Answers for RV Techs Getting Online</h2>
+      <p class="section-lede">
+        Everything we usually get asked before someone signs up. Don't see your question?
+      </p>
+      <div class="faq-aside__card">
+        <p>Talk to the people who'll build your site.</p>
+        <a href="tel:{{ client.phoneForTel }}" class="faq-aside__phone">{{ icon("call") }}{{ client.phoneFormatted }}</a>
+        <a href="mailto:{{ client.email }}" class="faq-aside__email">{{ client.email }}</a>
+      </div>
+    </aside>
+
+    <ul class="faq-list">
+      {% for item in niche.faq %}
+      <li class="faq-item">
+        <h3 class="faq-item__heading">
+          <button class="faq-item__question" type="button" aria-controls="faq-answer-{{ loop.index }}">
+            <span>{{ item.q }}</span>
+            <span class="faq-item__icon">{{ icon("plus") }}</span>
+          </button>
+        </h3>
+        <div class="faq-item__answer" id="faq-answer-{{ loop.index }}">
+          <p>{{ item.a }}</p>
+        </div>
       </li>
-      <li class="cs-faq-item">
-        <button class="cs-button">
-          <span class="cs-button-text"> What is your plan cancellation policy? </span>
-        </button>
-        <p class="cs-item-p">
-          When you sign up with us, we expect a 12 month commitment. After the 12 months, you can
-          cancel any time. We will transfer the domain to you, but the website will be taken down.
-        </p>
-      </li>
-      <li class="cs-faq-item">
-        <button class="cs-button">
-          <span class="cs-button-text"> What if I want to add a page later? </span>
-        </button>
-        <p class="cs-item-p">
-          If you'd like to add a page to your website, we will gladly help out! We charge a $100 one
-          time fee for each additional page.
-        </p>
-      </li>
-      <li class="cs-faq-item">
-        <button class="cs-button">
-          <span class="cs-button-text"> What does a "5 Page Website" include? </span>
-        </button>
-        <p class="cs-item-p">
-          Typically, a 5 page website includes a home page, about page, services page, contact page
-          and an FAQ page. But in reality we can build whatever 5 pages you need.
-        </p>
-      </li>
-      <li class="cs-faq-item">
-        <button class="cs-button">
-          <span class="cs-button-text"> What if I have a logo already? </span>
-        </button>
-        <p class="cs-item-p">
-          If you have a logo already, awesome! We can use that on your website. If you'd like us to
-          make a new one, we can do that too. It's all included in the package deal.
-        </p>
-      </li>
+      {% endfor %}
     </ul>
   </div>
 </section>
 
-<script src="/assets/js/faq.js"></script>
+<script defer src="/assets/js/faq.js"></script>
 
-{% include 'components/cta.html' %} {% endblock %}
+{% include 'components/cta.html' %}
+{% endblock %}

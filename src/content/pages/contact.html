@@ -1,133 +1,138 @@
 ---
-title: "Contact | West Coast Web Designs"
-description: "Reach out to us and start working on your web presence today!"
-preloadImg: "/assets/images/landing.webp"
+eleventyComputed:
+  title: "{{ niche.seo.contactTitle }}"
+  description: "{{ niche.seo.contactDescription }}"
 permalink: "contact/"
 page:
   breadcrumb: Contact
-  title: Contact Us
+  title: Request a Free Mockup
 eleventyNavigation:
   key: Contact Us
   order: 600
   hideOnDesktop: true
 ---
 
-{% extends "layouts/base.html" %} {% block head %}
-<link rel="stylesheet" href="/assets/css/contact.css" />
-<link rel="stylesheet" href="/assets/css/inner.css" />
-{% endblock %} {% block body %} {% include 'components/banner.html' %}
+{% extends "layouts/base.html" %}
+{% from "components/icons.html" import icon %}
+{% block head %}
+<link rel="stylesheet" href="/assets/css/pages.css" />
+{% endblock %}
+{% block body %}
+{% include 'components/banner.html' %}
 
 <!-- ============================================ -->
 <!--                   Contact                    -->
 <!-- ============================================ -->
 
-<section id="contact-1392">
-  <div class="cs-container">
-    <div class="cs-content">
-      <span class="cs-topper">Contact Us</span>
-      <h2 class="cs-title">Get in Touch</h2>
-      <p class="cs-text">
-        Feel free to call, email, or use the form to send us a message any time.
-        We look forward to working with you!
+<section class="section section--topo">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <p class="eyebrow">Free mockup</p>
+      <h2 class="section-title">Let's Get Your RV Business Online</h2>
+      <p class="section-lede">
+        Tell us a little about your business and we'll design a free mockup of
+        your website. No cost and no commitment. Prefer to talk? Call or email any time.
       </p>
-      <ul class="cs-ul">
-        <li class="cs-li">
-          <picture class="cs-icon-wrapper">
-            <img
-              aria-hidden="true"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/phone-76.svg"
-              alt="phone icon"
-              class="cs-icon"
-              width="40"
-              height="40"
-              decoding="async"
-            />
-          </picture>
-          <div class="cs-flex-group">
-            <span class="cs-header">Phone</span>
-            <a
-              href="tel:{{client.phoneForTel}}
-                        "
-              class="cs-link"
-              >+1 {{client.phoneFormatted}}
-            </a>
-          </div>
+
+      <ul class="contact-methods">
+        <li>
+          <span class="contact-methods__icon">{{ icon("call") }}</span>
+          <span>
+            <span class="contact-methods__label">Phone</span>
+            <a href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a>
+          </span>
         </li>
-        <li class="cs-li">
-          <picture class="cs-icon-wrapper">
-            <img
-              aria-hidden="true"
-              src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/mail-76.svg"
-              alt="address icon"
-              class="cs-icon"
-              width="40"
-              height="40"
-              decoding="async"
-            />
-          </picture>
-          <div class="cs-flex-group">
-            <span class="cs-header">Email</span>
-            <a href="mailto:{{client.email}}" class="cs-link"
-              >{{client.email}}</a
-            >
-          </div>
+        <li>
+          <span class="contact-methods__icon">{{ icon("mail") }}</span>
+          <span>
+            <span class="contact-methods__label">Email</span>
+            <a href="mailto:{{ client.email }}">{{ client.email }}</a>
+          </span>
         </li>
       </ul>
+
+      <h3 class="contact-next__title">What happens next</h3>
+      <ol class="contact-next">
+        <li>We reach out with a few questions about your business.</li>
+        <li>We design a mockup of your homepage, free.</li>
+        <li>You decide if you want to move forward. No pressure.</li>
+      </ol>
     </div>
-    <!--Form-->
+
     <form
-      class="cs-form"
-      id="cs-form-1392"
+      class="request-form"
+      id="request-form"
       name="Contact Form"
       method="post"
-      netlify
+      data-netlify="true"
+      netlify-honeypot="bot-field"
     >
-      <h3 class="cs-h3">Contact Us</h3>
-      <label class="cs-label">
-        Name
-        <input
-          class="cs-input"
-          required
-          type="text"
-          id="name-1392"
-          name="name"
-          placeholder="Name"
-        />
-      </label>
-      <label class="cs-label cs-email">
-        Email
-        <input
-          class="cs-input"
-          required
-          type="email"
-          id="email-1392"
-          name="email"
-          placeholder="Email"
-        />
-      </label>
-      <label class="cs-label cs-phone">
-        Phone
-        <input
-          class="cs-input"
-          type="text"
-          id="phone-1392"
-          name="phone"
-          placeholder="Phone"
-        />
-      </label>
-      <label class="cs-label">
-        Message
-        <textarea
-          class="cs-input cs-textarea"
-          required
-          name="Message"
-          id="message-1392"
-          placeholder="Write message..."
-        ></textarea>
-      </label>
-      <button class="cs-button-solid cs-submit" type="submit">
-        Send Message
-      </button>
+      <input type="hidden" name="form-name" value="Contact Form" />
+      <p class="request-form__hidden" aria-hidden="true">
+        <label>Leave this empty: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div class="request-form__head">
+        <h3>Mockup Request</h3>
+        <span aria-hidden="true">Free &middot; No commitment</span>
+      </div>
+
+      <div class="request-form__body">
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Name <span class="field__req">(required)</span></span>
+            <input required type="text" name="name" autocomplete="name" />
+          </label>
+          <label class="field">
+            <span class="field__label">Business name <span class="field__opt">(or working name)</span></span>
+            <input type="text" name="business" autocomplete="organization" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Email <span class="field__req">(required)</span></span>
+            <input required type="email" name="email" autocomplete="email" />
+          </label>
+          <label class="field">
+            <span class="field__label">Phone</span>
+            <input type="tel" name="phone" autocomplete="tel" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">City or service area</span>
+          <input type="text" name="service-area" autocomplete="address-level2" />
+        </label>
+
+        <fieldset class="chips">
+          <legend class="field__label">What do you need help with?</legend>
+          {% for need in ["Website", "Domain name", "Professional email", "Google Business Profile", "Logo"] %}
+          <label class="chip"><input type="checkbox" name="needs" value="{{ need }}" {% if loop.first %}checked{% endif %} /><span>{{ need }}</span></label>
+          {% endfor %}
+        </fieldset>
+
+        <fieldset class="chips">
+          <legend class="field__label">What do you already have?</legend>
+          {% for has in ["A domain", "A logo", "A Google Business Profile"] %}
+          <label class="chip"><input type="checkbox" name="has" value="{{ has }}" /><span>{{ has }}</span></label>
+          {% endfor %}
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">Tell us about your business <span class="field__req">(required)</span></span>
+          <textarea
+            required
+            name="message"
+            rows="5"
+            placeholder="Services you offer, certifications, how far you travel..."
+          ></textarea>
+        </label>
+
+        <button class="btn btn--gold request-form__submit" type="submit">
+          Request My Free Mockup {{ icon("arrow") }}
+        </button>
+      </div>
     </form>
   </div>
 </section>

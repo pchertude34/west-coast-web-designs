@@ -2,22 +2,14 @@
 <!--                     CTA                      -->
 <!-- ============================================ -->
 
-<section id="cta-697">
-  <div class="cs-container">
-    <div class="cs-content">
-      <h2 class="cs-title">Ready to work with us?</h2>
-      <a href="/contact" class="cs-button-solid">Get In Touch</a>
+<section class="cta dusk" aria-labelledby="cta-title">
+  <div class="cta__inner">
+    <p class="eyebrow eyebrow--light">Your exit is coming up</p>
+    <h2 class="cta__title" id="cta-title">{{ niche.cta.title }}</h2>
+    <div class="btn-row">
+      <a href="/contact/" class="btn btn--gold">{{ niche.cta.button }}</a>
+      <a href="tel:{{ client.phoneForTel }}" class="btn btn--ghost">Call {{ client.phoneFormatted }}</a>
     </div>
   </div>
-  <!--SVG Waves Background-->
-  <img
-    class="cs-background"
-    src="https://csimg.nyc3.cdn.digitaloceanspaces.com/Images%2FGraphics%2Fwaves-3.svg"
-    alt="wave graphic"
-    width="1920"
-    height="318"
-    loading="lazy"
-    decoding="async"
-    aria-hidden="true"
-  />
+  {% include "components/ridge.html" %}
 </section>
