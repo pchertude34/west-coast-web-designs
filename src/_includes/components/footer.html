@@ -2,59 +2,46 @@
 <!--                   Footer                     -->
 <!-- ============================================ -->
 
-<footer id="footer">
-  <div class="container">
-    <div class="left-section">
-      <a class="logo" href="/"
-        ><img
+<footer class="site-footer">
+  <div class="road-strip" aria-hidden="true"></div>
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <a href="/" aria-label="{{ client.name }} home">
+        <img
           loading="lazy"
           decoding="async"
           src="/assets/images/logo/logo-full-secondary.webp"
-          alt="logo"
-          width="264"
-          height="78"
-      /></a>
+          alt=""
+          width="170"
+          height="81"
+        />
+      </a>
+      <p>{{ niche.footerTagline }}</p>
     </div>
-    <div class="right-section">
-      <div class="lists">
-        <ul>
-          <li>
-            <h2>Navigation</h2>
-          </li>
-          <li>
-            <a href="/">Home</a>
-          </li>
-          <li>
-            <a href="/#about">About Us</a>
-          </li>
-          <li>
-            <a href="/faq">FAQ</a>
-          </li>
-          <li>
-            <a href="/contact">Contact</a>
-          </li>
-        </ul>
 
-        <ul>
-          <li>
-            <h2>Contact</h2>
-          </li>
-          <li>
-            <a href="tel:{{client.phoneForTel}}">
-              T: {{client.phoneFormatted}}
-            </a>
-          </li>
-          <li>
-            <a href="mailto:{{client.email}}">{{client.email}}</a>
-          </li>
-        </ul>
-      </div>
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Navigate</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#work">Our Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="site-footer__col">
+      <h2 class="site-footer__heading">Contact</h2>
+      <ul>
+        <li><a href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a></li>
+        <li><a href="mailto:{{ client.email }}">{{ client.email }}</a></li>
+        <li>{{ client.address.city }}, {{ client.address.state }}</li>
+      </ul>
     </div>
   </div>
 
-  <div class="credit">
-    <span>Designed and Hand Coded by</span>
-    <a href="/" target="_blank" rel="noopener">West Coast Web Designs LLC</a>
-    <span class="copyright"> Copyright {% year %} - Present</span>
+  <div class="site-footer__credit">
+    <span>&copy; {% year %} West Coast Web Designs LLC</span>
+    <span>Designed &amp; hand-coded in Oregon</span>
   </div>
 </footer>

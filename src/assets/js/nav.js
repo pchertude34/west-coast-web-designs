@@ -1,47 +1,25 @@
-// add classes for mobile navigation toggling
-var CSbody = document.querySelector("body");
-const CSnavbarMenu = document.querySelector("#cs-navigation");
-const CShamburgerMenu = document.querySelector("#cs-navigation .cs-toggle");
+// Mobile navigation: the toggle button opens/closes the menu and keeps aria-expanded in sync.
+const header = document.getElementById('site-header');
+const toggle = header && header.querySelector('.site-header__toggle');
 
-CShamburgerMenu.addEventListener('click', function() {
-    CShamburgerMenu.classList.toggle("cs-active");
-    CSnavbarMenu.classList.toggle("cs-active");
-    CSbody.classList.toggle("cs-open");
-    // run the function to check the aria-expanded value
-    ariaExpanded();
-});
+if (header && toggle) {
+    const setOpen = (open) => {
+        header.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
 
-// checks the value of aria expanded on the cs-ul and changes it accordingly whether it is expanded or not 
-function ariaExpanded() {
-    const csUL = document.querySelector('#cs-expanded');
-    const csExpanded = csUL.getAttribute('aria-expanded');
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
 
-    if (csExpanded === 'false') {
-        csUL.setAttribute('aria-expanded', 'true');
-    } else {
-        csUL.setAttribute('aria-expanded', 'false');
-    }
+    // Close after choosing a link (matters for same-page anchors like /#work)
+    header.querySelectorAll('.site-nav a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+    });
+
+    // Escape closes the menu and returns focus to the toggle
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && header.classList.contains('is-open')) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
 }
-
-// This script adds a class to the body after scrolling 100px
-// and we used these body.scroll styles to create some on scroll 
-// animations with the navbar
-
-document.addEventListener('scroll', (e) => { 
-    const scroll = document.documentElement.scrollTop;
-    if(scroll >= 100){
-document.querySelector('body').classList.add('scroll')
-    } else {
-    document.querySelector('body').classList.remove('scroll')
-    }
-});
-
-// mobile nav toggle code
-const dropDowns = Array.from(document.querySelectorAll('#cs-navigation .cs-dropdown'));
-    for (const item of dropDowns) {
-        const onClick = () => {
-        item.classList.toggle('cs-active')
-    }
-    item.addEventListener('click', onClick)
-    }
-                            

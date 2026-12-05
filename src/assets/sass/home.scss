@@ -1,0 +1,757 @@
+/* =====================================================================
+   Home page
+   ===================================================================== */
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: clamp(3.5rem, 8vw, 6rem) 1.25rem clamp(13rem, 22vw, 19rem);
+
+  .ridge {
+    height: clamp(12rem, 24vw, 21rem);
+  }
+
+  .camper {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    left: 4%;
+    width: clamp(7.5rem, 15vw, 13rem);
+    height: auto;
+  }
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.75rem, 6.4vw, 4.9rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  max-width: 11ch;
+  margin: 1rem 0 1.5rem;
+}
+
+.hero__text {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.hero__sign-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+
+  @media (min-width: 64rem) {
+    margin-left: auto;
+  }
+}
+
+.hero-sign {
+  position: relative;
+  z-index: 1;
+  padding: 1.75rem 2rem 1.6rem;
+}
+
+.hero-sign__list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 2px solid rgba(244, 241, 232, 0.9);
+  display: grid;
+  gap: 0.55rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: none;
+    color: var(--gold-light);
+    stroke-width: 3;
+  }
+}
+
+.hero-sign__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.hero-sign__amount {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero-sign__period {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.hero-sign__note {
+  margin-left: auto;
+  align-self: center;
+  padding: 0.35rem 0.65rem 0.2rem;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--asphalt);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// Sign posts run down behind the sign to the ground (desktop only)
+.hero-sign__post {
+  display: none;
+
+  @media (min-width: 64rem) {
+    display: block;
+    position: absolute;
+    top: 90%;
+    width: 12px;
+    height: 40rem;
+    background: var(--metal);
+    border-radius: 2px;
+  }
+}
+
+.hero-sign__post--left {
+  left: 22%;
+}
+
+.hero-sign__post--right {
+  right: 22%;
+}
+
+/* ---------- What's included ---------- */
+.service-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.service-card {
+  position: relative;
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(28, 33, 36, 0.1);
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+}
+
+// Mini guide sign holding the icon
+.service-card__icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--pine);
+  color: #fff;
+  box-shadow: inset 0 0 0 3px var(--pine), inset 0 0 0 4.5px rgba(244, 241, 232, 0.9);
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+.service-card__num {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #6f6552;
+}
+
+.service-card__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 1.25rem 0 0.5rem;
+}
+
+/* ---------- Built for RV: work order ---------- */
+.work-order {
+  position: relative;
+  max-width: 34rem;
+  width: 100%;
+  margin: 1rem auto 0;
+  padding-bottom: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  --focus: var(--pine);
+
+  @media (min-width: 60rem) {
+    transform: rotate(1.2deg);
+  }
+
+  // clipboard clip
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.9rem;
+    left: 50%;
+    width: 7rem;
+    height: 1.75rem;
+    transform: translateX(-50%);
+    border-radius: 6px;
+    background: var(--metal);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.work-order__head {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.35rem 1.5rem 0.9rem;
+  border-radius: 6px 6px 0 0;
+  background: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.work-order__meta {
+  margin: 0;
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-bottom: 1px dashed #c9bda4;
+
+  dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #625a48;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+}
+
+.work-order__list {
+  list-style: none;
+  margin: 0;
+  padding: 0 1.5rem;
+
+  li {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e8e0cf;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+}
+
+.work-order__box {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin-top: 0.1rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--asphalt);
+  border-radius: 4px;
+  color: var(--pine);
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    stroke-width: 3.5;
+  }
+}
+
+.work-order__stamp {
+  width: fit-content;
+  margin: 1.25rem 1.5rem 0 auto;
+  padding: 0.45rem 0.9rem 0.25rem;
+  border: 3px solid var(--rust);
+  border-radius: 6px;
+  color: var(--rust);
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+
+/* ---------- Recent work ---------- */
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.5rem;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(28, 33, 36, 0.12);
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+}
+
+.work-card__media {
+  position: relative;
+
+  img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+  }
+}
+
+// Campsite marker post
+.work-card__site {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.4rem 0.7rem 0.25rem;
+  border-radius: 7px;
+  background: var(--pine);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 2px var(--pine), inset 0 0 0 3.5px rgba(244, 241, 232, 0.9);
+}
+
+.work-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.work-card__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.work-card__location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pine) !important;
+  margin-bottom: 0.75rem;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.15rem;
+  }
+}
+
+.work-card__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  width: fit-content;
+  font-weight: 800;
+  color: var(--pine);
+  text-underline-offset: 0.25em;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: -0.2rem;
+  }
+}
+
+/* ---------- The route (steps as highway exits) ---------- */
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.route__stop {
+  position: relative;
+  display: flex;
+}
+
+.route__sign {
+  flex: 1;
+  position: relative;
+  padding: 2.25rem 1.5rem 1.5rem;
+
+  p {
+    margin: 0;
+    font-size: 0.975rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+}
+
+// Exit tab on top of each sign
+.route__exit {
+  position: absolute;
+  top: -0.95rem;
+  left: 1.25rem;
+  padding: 0.4rem 0.75rem 0.25rem;
+  border-radius: 8px;
+  background: var(--pine);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 3px var(--pine), inset 0 0 0 5px #f4f1e8;
+}
+
+.route__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.route__road {
+  display: none;
+}
+
+// Mobile: vertical road down the left with signs posted beside it
+@media (max-width: 55.99rem) {
+  .route {
+    padding-left: 4.75rem;
+    padding-top: 1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1rem;
+      bottom: -2rem;
+      left: 0;
+      width: 3.25rem;
+      background:
+        linear-gradient(#e9e4d8, #e9e4d8) 5px top / 2px 100% no-repeat,
+        linear-gradient(#e9e4d8, #e9e4d8) calc(100% - 5px) top / 2px 100% no-repeat,
+        repeating-linear-gradient(180deg, var(--gold) 0 2.25rem, transparent 2.25rem 3.75rem) center top / 4px 100% no-repeat,
+        var(--asphalt-2);
+    }
+  }
+
+  .route__stop::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -1.5rem;
+    width: 1.5rem;
+    height: 8px;
+    background: linear-gradient(180deg, #6d7579, #b3b9bc 45%, #6d7579);
+  }
+}
+
+// Desktop: four signs in a row on posts above a horizontal road
+@media (min-width: 56rem) {
+  .route {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+
+  .route__stop {
+    padding-bottom: 4.5rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 10px;
+      height: 4.5rem;
+      transform: translateX(-50%);
+      background: var(--metal);
+    }
+  }
+
+  // the road runs along the bottom edge of the section
+  .section--route {
+    padding-bottom: 0;
+  }
+
+  .route__road {
+    display: block;
+    height: 4.5rem;
+    margin: 0 calc(50% - 50vw);
+    background:
+      linear-gradient(#e9e4d8, #e9e4d8) left 7px / 100% 2px no-repeat,
+      linear-gradient(#e9e4d8, #e9e4d8) left calc(100% - 7px) / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 3rem, transparent 3rem 5.25rem) left center / 100% 4px no-repeat,
+      var(--asphalt-2);
+  }
+}
+
+/* ---------- About: crew with name patches ---------- */
+.split--about {
+  @media (min-width: 60rem) {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.crew {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  max-width: 32rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.crew__member {
+  margin: 0;
+
+  &:nth-child(2) {
+    margin-top: 3rem;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 323 / 447;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 14px 30px rgba(28, 33, 36, 0.18);
+  }
+
+  figcaption {
+    position: relative;
+    margin-top: -1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+// Embroidered mechanic's-shirt name patch
+.name-patch {
+  padding: 0.5rem 1.4rem 0.35rem;
+  border: 2px solid var(--pine);
+  border-radius: 999px;
+  outline: 2px dashed var(--pine);
+  outline-offset: -7px;
+  background: var(--card);
+  color: var(--pine);
+  font-size: 1.15rem;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.crew__role {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- Pricing: one big guide sign ---------- */
+.price-sign-wrap {
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.price-sign {
+  padding: clamp(2.25rem, 5vw, 3.25rem) clamp(1.5rem, 5vw, 3.25rem);
+  text-align: center;
+  --focus: var(--gold-light);
+}
+
+.price-sign__amount {
+  margin: 0;
+  font-size: clamp(4.25rem, 13vw, 6.75rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+
+  span {
+    margin-left: 0.35rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
+
+.price-sign__note {
+  margin: 0.75rem 0 1.75rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.price-sign__list {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 1.5rem 0;
+  border-top: 2px solid rgba(244, 241, 232, 0.9);
+  border-bottom: 2px solid rgba(244, 241, 232, 0.9);
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  text-align: left;
+
+  @media (min-width: 36rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    color: var(--gold-light);
+    stroke-width: 3;
+  }
+}
+
+// Yellow diamond warning sign. Sits above the sign on phones, hangs off its corner on wider screens.
+.price-sign-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.price-sign {
+  width: 100%;
+}
+
+.diamond-sign {
+  order: -1;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 1.25rem 0 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow:
+    inset 0 0 0 5px var(--gold),
+    inset 0 0 0 8px var(--asphalt),
+    0 10px 24px rgba(0, 0, 0, 0.2);
+
+  span {
+    transform: rotate(-45deg);
+    padding-top: 0.2rem;
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--asphalt);
+  }
+
+  @media (min-width: 48rem) {
+    position: absolute;
+    z-index: 1;
+    top: -2.5rem;
+    right: -2.5rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    margin: 0;
+
+    span {
+      font-size: 1.3rem;
+    }
+  }
+}

@@ -14,5 +14,6 @@ module.exports = {
         "instagram": "https://www.instagram.com/",
     },
     //! Make sure you include the file protocol (e.g. https://) and that NO TRAILING SLASH is included
-    "domain": "https://www.westcoastwebdesigns.com"
+    // SITE_DOMAIN lets a niche subdomain build (e.g. https://rv.westcoastwebdesigns.com) use its own canonical URLs and sitemap.
+    "domain": (process.env.SITE_DOMAIN || "https://www.westcoastwebdesigns.com").replace(/\/+$/, "")
 };

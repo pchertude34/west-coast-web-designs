@@ -1,3 +1,27 @@
+# West Coast Web Designs
+
+Marketing site for West Coast Web Designs: websites, domains, hosting, email and Google Business Profile setup for RV repair businesses. Built on the CodeStitch Intermediate Kit (Eleventy + SASS, deployed on Netlify); the original kit docs follow below.
+
+- `npm start` runs the dev server; `npm run build` makes a production build in `public/`.
+- Business details (phone, email, domain): `src/_data/client.js`
+- All marketing copy (headlines, services, portfolio, steps, pricing, FAQ, SEO titles): `src/_data/niches/rv.js`
+
+## Niches & subdomains
+
+The page templates hold no niche-specific copy. They read it from the `niche` global data (`src/_data/niche.js`), which picks a file from `src/_data/niches/` using the `NICHE` environment variable (default `rv`).
+
+To launch another niche on a subdomain (for example `contractors.westcoastwebdesigns.com`):
+
+1. Copy `src/_data/niches/rv.js` to `src/_data/niches/contractors.js`, rewrite the copy (keep every key), and register it in `src/_data/niche.js`.
+2. In Netlify, create a second site from this same repo and set these environment variables:
+   - `NICHE=contractors`
+   - `SITE_DOMAIN=https://contractors.westcoastwebdesigns.com` (sets the canonical URLs, sitemap and robots.txt; no trailing slash needed)
+3. Add the subdomain to that Netlify site and create the matching DNS record.
+
+The main domain's site keeps building with the defaults (`rv`, `https://www.westcoastwebdesigns.com`). An unknown `NICHE` value fails the build on purpose.
+
+---
+
 <br/>
 <p align="center">
   <a href="https://codestitch.app/">
